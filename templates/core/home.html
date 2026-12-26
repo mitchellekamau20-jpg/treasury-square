@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Treasury Square Consultants | Clarity for your next move{% endblock %}
+{% block meta_description %}Accounting, investment advisory and company secretarial support for Kenyan businesses and individuals. Based in Nairobi. Built around your next step.{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-orb hero-orb-one"></div><div class="hero-orb hero-orb-two"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Here for your next chapter</span>
+      <h1>Make your next move<br>with <span>more clarity.</span></h1>
+      <p class="hero-description">Accounting, investment and company support—thoughtfully brought together for the people building what comes next in Kenya.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="{% url 'consultations:book' %}">Let’s talk about your goals <i class="bi bi-arrow-up-right"></i></a>
+        <a class="hero-text-link" href="{% url 'services:list' %}">Explore our services <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="hero-proof"><span class="proof-icon"><i class="bi bi-geo-alt"></i></span><span>Grounded in Kenya.<br><strong>Here when you need us.</strong></span></div>
+    </div>
+    <div class="hero-art" aria-label="Illustration of a financial plan taking shape">
+      <div class="art-caption"><span class="art-caption-dot"></span> A clearer view starts here</div>
+      <div class="art-card art-card-main">
+        <div class="art-card-heading"><span>YOUR NEXT CHAPTER</span><i class="bi bi-three-dots"></i></div>
+        <div class="art-chart">
+          <div class="chart-lines"><span></span><span></span><span></span><span></span></div>
+          <svg viewBox="0 0 360 150" role="img" aria-label="Illustrative rising financial plan chart"><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#8bd6bd" stop-opacity=".28"/><stop offset="100%" stop-color="#8bd6bd" stop-opacity="0"/></linearGradient></defs><path d="M0 125 C40 110 46 118 78 92 S126 98 157 72 S208 83 234 48 S286 62 311 28 S340 26 360 9 L360 150 L0 150Z" fill="url(#chartFill)"/><path d="M0 125 C40 110 46 118 78 92 S126 98 157 72 S208 83 234 48 S286 62 311 28 S340 26 360 9" fill="none" stroke="#9be0c4" stroke-width="4" stroke-linecap="round"/><circle cx="360" cy="9" r="6" fill="#9be0c4"/></svg>
+        </div>
+        <div class="art-axis"><span>NOW</span><span>YOUR NEXT MILESTONE</span><span>THE FUTURE</span></div>
+        <div class="art-footer"><div><span class="art-indicator"></span><span>One considered step at a time</span></div><i class="bi bi-arrow-up-right"></i></div>
+      </div>
+      <div class="art-chip art-chip-top"><span class="chip-icon chip-green"><i class="bi bi-check2"></i></span><span><strong>Room to focus</strong><small>Clearer books, calmer days</small></span></div>
+      <div class="art-chip art-chip-bottom"><span class="chip-icon chip-gold"><i class="bi bi-lightbulb"></i></span><span><strong>Made for real life</strong><small>Advice grounded in your goals</small></span></div>
+      <div class="art-decoration art-cross">✳</div>
+    </div>
+  </div>
+  <div class="hero-bottom-line"><div class="container"><span>Accounting &amp; finance</span><i></i><span>Investment conversations</span><i></i><span>Company secretarial</span><i></i><span>All in one place</span></div></div>
+</section>
+<section class="section services-overview">
+  <div class="container">
+    <div class="section-heading-row">
+      <div><span class="eyebrow"><span class="eyebrow-dot"></span> Thoughtfully connected</span><h2>Good guidance for<br>the whole picture.</h2></div>
+      <div class="section-heading-aside"><p>Because running a business, growing your money and staying on top of the details shouldn’t feel like separate worlds.</p><a class="underlined-link" href="{% url 'services:list' %}">Meet our services <i class="bi bi-arrow-right"></i></a></div>
+    </div>
+    <div class="row g-4 service-card-row">
+      {% for service in featured_services %}
+      <div class="col-md-6 col-lg-4">
+        <article class="service-card">
+          <div class="service-card-top"><span class="service-icon"><i class="bi {{ service.icon }}"></i></span><span class="service-number">0{{ forloop.counter }}</span></div>
+          <h3>{{ service.title }}</h3><p>{{ service.summary }}</p>
+          <a href="{{ service.get_absolute_url }}" class="card-arrow-link" aria-label="Explore {{ service.title }}"><i class="bi bi-arrow-up-right"></i></a>
+          <div class="card-bottom-label">{{ service.get_category_display }}</div>
+        </article>
+      </div>
+      {% empty %}
+      <div class="col-md-6 col-lg-4"><article class="service-card"><div class="service-card-top"><span class="service-icon"><i class="bi bi-calculator"></i></span><span class="service-number">01</span></div><h3>Accounting &amp; Bookkeeping</h3><p>Clear, dependable financial records to help you stay focused and make informed decisions.</p><a href="{% url 'services:list' %}" class="card-arrow-link" aria-label="Explore accounting services"><i class="bi bi-arrow-up-right"></i></a><div class="card-bottom-label">Finance, made clearer</div></article></div>
+      <div class="col-md-6 col-lg-4"><article class="service-card"><div class="service-card-top"><span class="service-icon"><i class="bi bi-graph-up-arrow"></i></span><span class="service-number">02</span></div><h3>Investment Advisory</h3><p>Thoughtful conversations to help you understand your options and take your next step.</p><a href="{% url 'services:list' %}" class="card-arrow-link" aria-label="Explore investment advisory"><i class="bi bi-arrow-up-right"></i></a><div class="card-bottom-label">Your goals, in focus</div></article></div>
+      <div class="col-md-6 col-lg-4"><article class="service-card"><div class="service-card-top"><span class="service-icon"><i class="bi bi-buildings"></i></span><span class="service-number">03</span></div><h3>Corporate Secretarial</h3><p>Practical help setting up your company and keeping its records in good order.</p><a href="{% url 'services:list' %}" class="card-arrow-link" aria-label="Explore corporate secretarial"><i class="bi bi-arrow-up-right"></i></a><div class="card-bottom-label">Your business, in good order</div></article></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="trust-band">
+  <div class="container">
+    <div class="trust-intro"><span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> A relationship, not a transaction</span><h2>Support should feel<br>like a weight <span>off your mind.</span></h2></div>
+    <div class="trust-grid">
+      <div class="trust-item"><span class="trust-index">01</span><i class="bi bi-chat-dots"></i><h3>Start with a conversation</h3><p>We listen before we recommend a next step. No jargon, no pressure.</p></div>
+      <div class="trust-item"><span class="trust-index">02</span><i class="bi bi-compass"></i><h3>Get a clearer way forward</h3><p>Practical guidance shaped around your goals, circumstances and priorities.</p></div>
+      <div class="trust-item"><span class="trust-index">03</span><i class="bi bi-shield-check"></i><h3>Feel supported as you go</h3><p>Thoughtful follow-through, with room to ask questions along the way.</p></div>
+    </div>
+    <div class="trust-note"><i class="bi bi-asterisk"></i><span>Good financial decisions are personal. We focus on clarity, not one-size-fits-all answers.</span></div>
+  </div>
+</section>
+<section class="section local-section">
+  <div class="container">
+    <div class="local-card">
+      <div class="local-graphic" aria-hidden="true"><div class="city-sun"></div><div class="cityline"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="city-label"><i class="bi bi-geo-alt-fill"></i> NAIROBI, KENYA</div></div>
+      <div class="local-copy"><span class="eyebrow"><span class="eyebrow-dot"></span> A local perspective</span><h2>Rooted here.<br>Ready for <span>what’s next.</span></h2><p>We understand the pace and possibility of doing business in Kenya. We make the financial and corporate details easier to navigate—so you can spend more energy on what you’re building.</p><a class="underlined-link" href="{% url 'core:about' %}">A little more about us <i class="bi bi-arrow-right"></i></a></div>
+    </div>
+  </div>
+</section>
+<section class="section principles-section">
+  <div class="container">
+    <div class="text-center section-center-heading"><span class="eyebrow"><span class="eyebrow-dot"></span> What matters to us</span><h2>Consider this our promise.</h2><p>Every working relationship is different. These are the principles we bring to all of them.</p></div>
+    <div class="row g-4 principles-row">
+      <div class="col-md-4"><div class="principle-card"><i class="bi bi-chat-square-text"></i><blockquote>“Explain the why, not just the what.”</blockquote><span>Clear words, considered advice.</span></div></div>
+      <div class="col-md-4"><div class="principle-card"><i class="bi bi-person-heart"></i><blockquote>“Make it about the person.”</blockquote><span>Your circumstances come first.</span></div></div>
+      <div class="col-md-4"><div class="principle-card"><i class="bi bi-signpost-split"></i><blockquote>“Leave you with a next step.”</blockquote><span>Useful guidance you can act on.</span></div></div>
+    </div>
+  </div>
+</section>
+{% if latest_posts %}
+<section class="section journal-section">
+  <div class="container">
+    <div class="section-heading-row"><div><span class="eyebrow"><span class="eyebrow-dot"></span> Notes from our team</span><h2>A little more<br>to think about.</h2></div><div class="section-heading-aside"><p>Practical reads to help make the financial and company details feel more manageable.</p><a class="underlined-link" href="{% url 'blog:list' %}">Visit the journal <i class="bi bi-arrow-right"></i></a></div></div>
+    <div class="row g-4">
+      {% for post in latest_posts %}
+      <div class="col-md-4"><article class="journal-card"><span class="journal-category">{{ post.category.name }}</span><div class="journal-date">{{ post.published_at|date:"j F Y" }}</div><h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3><p>{{ post.excerpt }}</p><a class="underlined-link" href="{{ post.get_absolute_url }}">Read the article <i class="bi bi-arrow-right"></i></a></article></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+<section class="closing-cta"><div class="container closing-cta-inner"><div><span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Your next step can be a small one</span><h2>Ready to make things<br>a little <span>clearer?</span></h2><p>Tell us what’s on your mind. There’s no need to have it all figured out first.</p></div><a class="btn btn-accent" href="{% url 'consultations:book' %}">Book a friendly conversation <i class="bi bi-arrow-up-right"></i></a><span class="cta-decoration">✳</span></div></section>
+{% endblock %}

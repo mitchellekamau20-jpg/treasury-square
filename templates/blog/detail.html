@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} | Treasury Square Consultants{% endblock %}
+{% block meta_description %}{{ post.excerpt }}{% endblock %}
+{% block content %}
+{% include "partials/breadcrumb.html" with breadcrumb_parent="Resources" breadcrumb_parent_url="/resources/" page_title=post.title %}
+<section class="article-header"><div class="container article-container"><span class="journal-category">{{ post.category.name }}</span><h1>{{ post.title }}</h1><p>{{ post.excerpt }}</p><div class="article-byline"><span><i class="bi bi-calendar3"></i> {{ post.published_at|date:"j F Y" }}</span><span><i class="bi bi-clock"></i> {{ post.read_time }} min read</span><span><i class="bi bi-geo-alt"></i> Kenya</span></div></div></section>
+<section class="article-content-section"><div class="container article-container"><article class="article-content">{{ post.body|urlize|linebreaks }}</article><div class="article-note"><i class="bi bi-info-circle"></i><span>For general information only—not tax, legal or personalised investment advice. Confirm current requirements through official sources and qualified professionals.</span></div><div class="article-related"><div><span class="eyebrow"><span class="eyebrow-dot"></span> Want to talk it through?</span><h2>A clearer next step<br>starts <span>with a conversation.</span></h2></div><a class="btn btn-primary-custom" href="{% url 'consultations:book' %}">Get in touch <i class="bi bi-arrow-up-right"></i></a></div></div></section>
+{% endblock %}

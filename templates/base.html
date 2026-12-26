@@ -1,0 +1,112 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10233f">
+  <meta name="description" content="{% block meta_description %}Accounting, investment advisory and company secretarial support for Kenyan businesses and individuals.{% endblock %}">
+  <title>{% block title %}Treasury Square Consultants{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <div class="topline">
+    <div class="container topline-inner">
+      <span><i class="bi bi-geo-alt"></i> Nairobi, Kenya <span class="topline-divider">·</span> Working with you, wherever you are</span>
+      <a href="{% url 'consultations:book' %}">Let’s talk <i class="bi bi-arrow-up-right"></i></a>
+    </div>
+  </div>
+  <nav class="navbar navbar-expand-lg site-nav sticky-top">
+    <div class="container">
+      <a class="navbar-brand brand" href="{% url 'core:home' %}" aria-label="Treasury Square Consultants home">
+        <span class="brand-mark"><i class="bi bi-grid-1x2-fill"></i></span>
+        <span class="brand-wordmark">treasury<span>square</span><small>CONSULTANTS</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavigation">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="{% url 'core:home' %}">Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="{% url 'services:list' %}" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'services:list' %}">All services <i class="bi bi-arrow-up-right ms-auto"></i></a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="{% url 'services:detail' 'accounting-bookkeeping' %}">Accounting &amp; Bookkeeping</a></li>
+              <li><a class="dropdown-item" href="{% url 'services:detail' 'investment-advisory' %}">Investment Advisory</a></li>
+              <li><a class="dropdown-item" href="{% url 'services:detail' 'corporate-secretarial' %}">Corporate Secretarial</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'core:about' %}">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'blog:list' %}">Resources</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'core:tools' %}">Tools</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'core:faq' %}">FAQs</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-primary-custom nav-cta" href="{% url 'consultations:book' %}">Book a consultation <i class="bi bi-arrow-up-right"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <main>
+    {% if messages %}
+      <div class="container message-stack">
+        {% for message in messages %}
+          <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-{{ message.tags }}{% endif %} alert-dismissible fade show" role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand brand-light" href="{% url 'core:home' %}">
+            <span class="brand-mark"><i class="bi bi-grid-1x2-fill"></i></span>
+            <span class="brand-wordmark">treasury<span>square</span><small>CONSULTANTS</small></span>
+          </a>
+          <p>Thoughtful financial and corporate support for your next chapter.</p>
+          <span class="footer-location"><i class="bi bi-geo-alt"></i> Nairobi, Kenya</span>
+        </div>
+        <div class="footer-links">
+          <h2>Explore</h2>
+          <a href="{% url 'core:about' %}">About us</a>
+          <a href="{% url 'services:list' %}">Our services</a>
+          <a href="{% url 'blog:list' %}">Resources &amp; guides</a>
+          <a href="{% url 'core:tools' %}">Financial tools</a>
+        </div>
+        <div class="footer-links">
+          <h2>Our services</h2>
+          <a href="{% url 'services:detail' 'accounting-bookkeeping' %}">Accounting &amp; bookkeeping</a>
+          <a href="{% url 'services:detail' 'investment-advisory' %}">Investment advisory</a>
+          <a href="{% url 'services:detail' 'corporate-secretarial' %}">Corporate secretarial</a>
+          <a href="{% url 'core:faq' %}">Frequently asked questions</a>
+        </div>
+        <div class="footer-contact">
+          <h2>Start a conversation</h2>
+          <p>Tell us what you’re working toward. We’ll help you work out a sensible next step.</p>
+          <a class="footer-cta" href="{% url 'consultations:book' %}">Book a consultation <i class="bi bi-arrow-up-right"></i></a>
+          <div class="social-links"><a href="{% url 'consultations:book' %}" aria-label="Get in touch"><i class="bi bi-envelope"></i></a><a href="{% url 'core:faq' %}" aria-label="Frequently asked questions"><i class="bi bi-question-lg"></i></a></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© {% now "Y" %} Treasury Square Consultants. Made with care in Kenya.</span>
+        <span>Every good plan starts with a conversation.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/site.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

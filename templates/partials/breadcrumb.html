@@ -1,0 +1,9 @@
+<div class="container">
+  <nav aria-label="breadcrumb" class="breadcrumb-wrap">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li>
+      {% if breadcrumb_parent %}<li class="breadcrumb-item"><a href="{{ breadcrumb_parent_url }}">{{ breadcrumb_parent }}</a></li>{% endif %}
+      <li class="breadcrumb-item active" aria-current="page">{{ page_title }}</li>
+    </ol>
+  </nav>
+</div>
