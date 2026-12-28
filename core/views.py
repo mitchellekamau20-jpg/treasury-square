@@ -21,12 +21,10 @@ def home(request):
     )
 
 
-@login_required
 def about(request):
     return render(request, "core/about.html")
 
 
-@login_required
 def faq(request):
     form = FAQMessageForm(request.POST or None)
     context = {
@@ -70,7 +68,6 @@ def faq(request):
     return render(request, "core/faq.html", context)
 
 
-@login_required
 def tools(request):
     return render(request, "core/tools.html")
 
