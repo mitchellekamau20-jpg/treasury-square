@@ -78,14 +78,18 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-EMAIL_HOST = os.environ.get("EMAIL_HOST", "smtp.gmail.com")
-EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
-EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "True").lower() == "true"
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "mail.treasuryfinance.co.ke")
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "465"))
+EMAIL_USE_SSL = os.environ.get("EMAIL_USE_SSL", "True").lower() == "true"
+EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "False").lower() == "true"
 EMAIL_HOST_USER = os.environ.get(
-    "EMAIL_HOST_USER", "treasuryconsultants@gmail.com"
+    "EMAIL_HOST_USER", "faq@treasuryfinance.co.ke"
 )
 EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", EMAIL_HOST_USER)
 EMAIL_TIMEOUT = 15
-CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "treasuryconsultants@gmail.com")
-WHATSAPP_NUMBER = os.environ.get("WHATSAPP_NUMBER", "254723888351")
+COMPANY_EMAIL = os.environ.get("COMPANY_EMAIL", "faq@treasuryfinance.co.ke")
+CONTACT_EMAIL = COMPANY_EMAIL
+LOGIN_URL = "core:login"
+LOGIN_REDIRECT_URL = "core:home"
+LOGOUT_REDIRECT_URL = "core:home"

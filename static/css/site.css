@@ -301,11 +301,24 @@ h1, h2, h3, h4, .brand-wordmark { font-family: var(--heading); letter-spacing: -
 .faq-message-card { max-width:790px; margin:0 auto; padding:27px; border:1px solid var(--line); border-radius:9px 22px; background:white; box-shadow:0 12px 35px rgba(16,35,63,.06); }
 .faq-message-contact a { color:var(--teal-deep); font-weight:600; text-decoration:none; }
 .faq-message-contact a:hover { text-decoration:underline; }
+.nav-logout-form { display:flex; }
+.site-nav .nav-logout { border:0; background:transparent; font-family:var(--body); }
+.auth-section { padding:55px 0 75px; background:var(--offwhite); }
+.auth-card { max-width:490px; margin:0 auto; padding:32px; border:1px solid var(--line); border-radius:9px 22px; background:white; box-shadow:0 12px 35px rgba(16,35,63,.07); }
+.auth-card .form-heading h1 { margin:9px 0 5px; color:var(--navy); font-size:clamp(25px,4vw,32px); font-weight:700; letter-spacing:-.045em; }
+.auth-card .form-heading>p { margin-bottom:22px; font-size:12px; }
+.auth-form { display:grid; gap:16px; }
+.auth-form .form-field label { font-size:12px; }
+.auth-input { width:100%; min-height:45px; padding:10px 12px; border:1px solid #e2e7e4; border-radius:5px 10px; color:var(--ink); background:white; font:13px var(--body); }
+.auth-input:focus { outline:none; border-color:#86c5a9; box-shadow:0 0 0 3px rgba(22,117,88,.09); }
+.auth-help { margin-top:5px; color:var(--muted); font-size:10px; line-height:1.6; }
+.auth-help ul { margin:5px 0 0; padding-left:18px; }
+.auth-switch { margin:20px 0 0; color:var(--muted); font-size:12px; text-align:center; }
+.auth-switch a { color:var(--teal-deep); font-weight:700; text-decoration:none; }
+.auth-switch a:hover { text-decoration:underline; }
 .faq-message-actions { display:flex; flex-wrap:wrap; gap:10px; }
 .faq-message-actions .btn { font-size:10px; }
 .faq-message-form-actions { margin-top:17px; }
-.btn-whatsapp { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:12px 17px; color:white; background:#168c58; border:1px solid #168c58; border-radius:5px 13px 5px 13px; font-size:12px; font-weight:700; text-decoration:none; transition:transform .2s,background .2s,box-shadow .2s; }
-.btn-whatsapp:hover,.btn-whatsapp:focus { color:white; background:#117348; border-color:#117348; box-shadow:0 7px 20px rgba(16,35,63,.18); transform:translateY(-2px); }
 .faq-message-success { display:flex; align-items:center; gap:9px; margin-bottom:16px; color:var(--teal-deep); font-size:11px; font-weight:600; }
 .faq-message-success i { font-size:17px; }
 .faq-accordion .accordion-item { overflow:hidden; margin-bottom:10px; border:1px solid var(--line); border-radius:7px 15px!important; }
@@ -405,6 +418,7 @@ h1, h2, h3, h4, .brand-wordmark { font-family: var(--heading); letter-spacing: -
   .booking-intro { padding-top:0; }
   .booking-intro h1 { font-size:45px; }
   .booking-form-wrap { padding:21px; }
+  .auth-card { padding:24px; }
   .faq-layout { grid-template-columns:1fr; gap:28px; }
 }
 @media (max-width: 575.98px) {

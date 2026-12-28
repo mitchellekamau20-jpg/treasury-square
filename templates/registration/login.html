@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Log in | Treasury Square Consultants{% endblock %}
+{% block content %}
+{% include "partials/breadcrumb.html" with page_title="Log in" %}
+<section class="auth-section">
+  <div class="container">
+    <div class="auth-card">
+      <div class="form-heading">
+        <span>WELCOME BACK</span>
+        <h1>Log in to your account.</h1>
+        <p>Enter your username and password to continue.</p>
+      </div>
+      <form method="post" class="auth-form">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger" role="alert">{{ form.non_field_errors }}</div>
+        {% endif %}
+        {% for field in form %}
+          <div class="form-field">
+            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<div class="field-error" role="alert">{{ field.errors|join:", " }}</div>{% endif %}
+          </div>
+        {% endfor %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <button class="btn btn-primary-custom form-submit" type="submit">Log in <i class="bi bi-arrow-right"></i></button>
+      </form>
+      <p class="auth-switch">New here? <a href="{% url 'core:signup' %}">Create an account</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

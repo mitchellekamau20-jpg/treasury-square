@@ -1,23 +1,14 @@
-import logging
-import smtplib
-from urllib.parse import urlencode
-
 from django.conf import settings
 from django.contrib import messages
-from django.core.mail import EmailMessage
-from django.http import HttpResponseRedirect
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 
 from blog.models import Post
 from services.models import Service
 
-from .forms import FAQMessageForm
-
-logger = logging.getLogger(__name__)
-
-
-class EmailDraftRedirect(HttpResponseRedirect):
-    allowed_schemes = ["http", "https", "ftp", "mailto"]
+from .email import EmailDeliveryError, EmailNotConfiguredError, send_company_email
+from .forms import FAQMessageForm, SignupForm
 
 
 def home(request):
@@ -30,16 +21,17 @@ def home(request):
     )
 
 
+@login_required
 def about(request):
     return render(request, "core/about.html")
 
 
+@login_required
 def faq(request):
     form = FAQMessageForm(request.POST or None)
     context = {
         "form": form,
-        "contact_email": settings.CONTACT_EMAIL,
-        "whatsapp_number": settings.WHATSAPP_NUMBER,
+        "contact_email": settings.COMPANY_EMAIL,
     }
 
     if request.method == "POST" and form.is_valid():
@@ -48,33 +40,20 @@ def faq(request):
             f"Email: {form.cleaned_data['email']}\n\n"
             f"{form.cleaned_data['message']}"
         )
-        if request.POST.get("delivery") == "whatsapp":
-            return redirect(
-                f"https://wa.me/{settings.WHATSAPP_NUMBER}?{urlencode({'text': message})}"
-            )
-        subject = f"Website enquiry from {form.cleaned_data['name']}"
-        if (
-            settings.EMAIL_BACKEND == "django.core.mail.backends.smtp.EmailBackend"
-            and not settings.EMAIL_HOST_PASSWORD
-        ):
-            return EmailDraftRedirect(
-                f"mailto:{settings.CONTACT_EMAIL}?"
-                f"{urlencode({'subject': subject, 'body': message})}"
-            )
-
         try:
-            email = EmailMessage(
-                subject=subject,
+            send_company_email(
+                subject=f"Website enquiry from {form.cleaned_data['name']}",
                 body=message,
-                from_email=settings.DEFAULT_FROM_EMAIL,
-                to=[settings.CONTACT_EMAIL],
-                reply_to=[form.cleaned_data["email"]],
+                reply_to=form.cleaned_data["email"],
             )
-            sent_count = email.send(fail_silently=False)
-            if sent_count != 1:
-                raise smtplib.SMTPException("The email backend sent no messages.")
-        except (OSError, smtplib.SMTPException):
-            logger.exception("Unable to send FAQ enquiry email.")
+        except EmailNotConfiguredError:
+            messages.error(
+                request,
+                "Email delivery is not configured. Please contact us using the "
+                "email link below.",
+            )
+            return render(request, "core/faq.html", context)
+        except EmailDeliveryError:
             messages.error(
                 request,
                 "We couldn't send your email right now. Please try again or "
@@ -84,12 +63,27 @@ def faq(request):
 
         messages.success(
             request,
-            f"Your message has been sent to {settings.CONTACT_EMAIL}.",
+            f"Your message has been sent to {settings.COMPANY_EMAIL}.",
         )
         return redirect("core:faq")
 
     return render(request, "core/faq.html", context)
 
 
+@login_required
 def tools(request):
     return render(request, "core/tools.html")
+
+
+def signup(request):
+    if request.user.is_authenticated:
+        return redirect("core:home")
+
+    form = SignupForm(request.POST if request.method == "POST" else None)
+    if request.method == "POST" and form.is_valid():
+        user = form.save()
+        login(request, user, backend="django.contrib.auth.backends.ModelBackend")
+        messages.success(request, "Your account has been created.")
+        return redirect("core:home")
+
+    return render(request, "registration/signup.html", {"form": form})
